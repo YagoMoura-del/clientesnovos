@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Clientes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div class="page-shell">
+    <header class="hero hero--small animate-rise">
+      <div>
+        <p class="eyebrow">Painel Administrativo</p>
+        <h1>Cadastro de Clientes</h1>
+        <p class="hero-text">Controle rápido e seguro dos clientes com uma interface fluida.</p>
+      </div>
+      <button id="logoutButton" class="secondary logout-button">Sair</button>
+    </header>
+
+    <main class="grid-layout">
+      <section class="panel panel-card animate-rise delay-1">
+        <div class="panel-title">
+          <h2>Buscar Clientes</h2>
+          <span>Filtre itens pelo nome.</span>
+        </div>
+
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Buscar por nome..." />
+          <button id="searchButton" class="secondary">Buscar</button>
+          <button id="refreshButton" class="primary-button">Listar todos</button>
+        </div>
+      </section>
+
+      <section class="panel panel-card animate-rise delay-2">
+        <div class="panel-title">
+          <h2>Adicionar / Atualizar Cliente</h2>
+          <span>Preencha os dados abaixo e salve.</span>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="productForm" class="form-grid">
+          <input type="hidden" id="productId" />
+
+          <div class="form-row">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" required />
+          </div>
+
+          <div class="form-row">
+            <label for="email">E-mail</label>
+            <input id="email" type="email" required />
+          </div>
+
+          <div class="form-row">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" type="text" required />
+          </div>
+
+          <div class="form-row">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" type="text" required />
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="primary-button">Salvar</button>
+            <button type="button" id="clearButton" class="secondary">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-card animate-rise delay-3 products-panel">
+        <div class="panel-title">
+          <h2>Lista de Clientes</h2>
+          <span>Visualize e edite rapidamente.</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="cadastro.js"></script>
+</body>
+</html>
